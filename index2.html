@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> ইসলামিক ডোনেশন প্ল্যাটফর্ম</title>
+    <!-- Google Fonts for Bengali -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for Hand Holding Heart Icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --primary-green: #004d40;
+        --secondary-teal: #00695c;
+        --accent-gold: #ffc107;
+        --light-bg: #f0f4f3;
+        --text-dark: #2d3436;
+        --white: #ffffff;
+        --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Hind Siliguri", sans-serif;
+      }
+
+      body {
+        background-color: var(--light-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+        padding-bottom: 100px;
+      }
+
+      /* --- Header --- */
+      header {
+        background-color: var(--white);
+        padding: 15px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--primary-green);
+        font-size: 1.6rem;
+        font-weight: 700;
+      }
+
+      nav.desktop-menu {
+        display: flex;
+        gap: 30px;
+      }
+
+      nav.desktop-menu a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav.desktop-menu a:hover {
+        color: var(--secondary-teal);
+      }
+
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-info {
+        text-align: right;
+        line-height: 1.3;
+      }
+
+      .user-avatar {
+        width: 45px;
+        height: 45px;
+        background: #e0f2f1;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+      }
+
+      /* --- Hero --- */
+      .hero-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1.8fr 1.2fr;
+        gap: 25px;
+      }
+
+      .zakat-card {
+        background: linear-gradient(135deg, #004d40 0%, #00796b 100%);
+        border-radius: 25px;
+        padding: 50px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 15px 35px rgba(0, 77, 64, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .zakat-card h2 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        z-index: 2;
+      }
+
+      .zakat-btn {
+        background-color: var(--accent-gold);
+        color: var(--primary-green);
+        border: none;
+        padding: 14px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        width: fit-content;
+        z-index: 2;
+      }
+
+      /* --- Categories --- */
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .cat-item {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--card-shadow);
+      }
+
+      .cat-icon-box {
+        width: 60px;
+        height: 60px;
+        background: #f1f8f7;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        font-size: 1.5rem;
+      }
+
+      /* --- Campaigns --- */
+      .main-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 40px 0 25px;
+      }
+
+      .campaign-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+      }
+
+      .card-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .card-body {
+        padding: 25px;
+      }
+
+      .progress-bar-bg {
+        height: 10px;
+        background: #eee;
+        border-radius: 10px;
+        margin: 15px 0 8px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--secondary-teal);
+        border-radius: 10px;
+      }
+
+      .donate-now-btn {
+        width: 100%;
+        background: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 15px;
+        font-weight: 600;
+        margin-top: 20px;
+        cursor: pointer;
+      }
+
+      /* --- Bottom Nav --- */
+      .mobile-navbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        height: 85px;
+        display: none;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.08);
+        z-index: 2000;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+      }
+
+      .nav-link {
+        text-align: center;
+        text-decoration: none;
+        color: #b2bec3;
+        font-size: 0.8rem;
+        transition: 0.3s;
+      }
+
+      .nav-link.active {
+        color: var(--primary-green);
+      }
+
+      /* The Special Center Button */
+      .donate-action-container {
+        position: relative;
+        top: -30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .central-donate-btn {
+        width: 75px;
+        height: 75px;
+        background: var(--primary-green);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        border: 8px solid var(--light-bg);
+        box-shadow: 0 8px 25px rgba(0, 77, 64, 0.3);
+        transition: 0.3s;
+      }
+
+      .central-donate-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .donate-label {
+        margin-top: 5px;
+        font-weight: 600;
+        color: var(--primary-green);
+        font-size: 0.8rem;
+      }
+
+      /* --- Desktop View Tablet Fix --- */
+      @media (max-width: 1024px) {
+        .hero-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* --- Mobile View --- */
+      @media (max-width: 600px) {
+        header {
+          padding: 15px 5%;
+        }
+        nav.desktop-menu {
+          display: none;
+        }
+        .mobile-navbar {
+          display: flex;
+        }
+        .hero-container {
+          margin-top: 15px;
+        }
+        .zakat-card {
+          padding: 30px;
+        }
+        .zakat-card h2 {
+          font-size: 1.6rem;
+        }
+
+        .categories-grid {
+          display: flex;
+          overflow-x: auto;
+          padding-bottom: 15px;
+        }
+        .cat-item {
+          min-width: 110px;
+          padding: 15px;
+        }
+        .cat-item p {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <i data-lucide="mosque" stroke-width="2.5"></i>
+        <span>দান সিন্ধু</span>
+      </div>
+      <nav class="desktop-menu">
+        <a href="#">হোম</a>
+        <a href="#">প্রকল্প</a>
+        <a href="#">ইতিহাস</a>
+        <a href="#">আমাদের সম্পর্কে</a>
+        <a href="#">যাকাত</a>
+      </nav>
+      <div class="user-profile">
+        <div class="user-info">
+          <p>আসসালামু আলাইকুম,</p>
+          <h4>জাকারিয়া</h4>
+        </div>
+        <div class="user-avatar">
+          <i data-lucide="user" size="20"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero-container">
+      <!-- Zakat Banner -->
+      <div class="zakat-card">
+        <h2>আপনার যাকাত হিসাব করুন <br />ও প্রদান করুন</h2>
+        <button class="zakat-btn">যাকাত ক্যালকুলেটর</button>
+      </div>
+
+      <!-- Categories -->
+      <div class="categories-grid">
+        <div class="cat-item">
+          <div class="cat-icon-box"><i class="fa-solid fa-coins"></i></div>
+          <p>সাদাকাহ</p>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon-box"><i class="fa-solid fa-kaaba"></i></div>
+          <p>মসজিদ নির্মাণ</p>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon-box"><i class="fa-solid fa-bowl-food"></i></div>
+          <p>খাদ্য বিতরণ</p>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon-box">
+            <i class="fa-solid fa-faucet-drip"></i>
+          </div>
+          <p>পানির সমস্যা</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Campaigns Section -->
+    <section class="main-content">
+      <div class="section-title">
+        <h2 style="color: var(--primary-green); font-weight: 700">
+          ফিচার্ড ক্যাম্পেইন
+        </h2>
+        <a
+          href="#"
+          style="
+            color: var(--secondary-teal);
+            text-decoration: none;
+            font-weight: 600;
+          "
+          >সব দেখুন →</a
+        >
+      </div>
+
+      <div class="campaign-grid">
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600"
+            alt="Education"
+            class="card-img"
+          />
+          <div class="card-body">
+            <h3 class="card-title">এতিম শিশুদের শিক্ষা সহায়তা</h3>
+            <div class="progress-bar-bg">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.85rem;
+                color: #777;
+              "
+            >
+              <span>৭৫% সংগৃহীত</span>
+              <span>লক্ষ্য: ৳ ১,০০,০০০</span>
+            </div>
+            <button class="donate-now-btn">দান করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=600"
+            alt="Food"
+            class="card-img"
+          />
+          <div class="card-body">
+            <h3 class="card-title">দুস্থ পরিবারের মাঝে ইফতার বিতরণ</h3>
+            <div class="progress-bar-bg">
+              <div class="progress-fill" style="width: 40%"></div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.85rem;
+                color: #777;
+              "
+            >
+              <span>৪০% সংগৃহীত</span>
+              <span>লক্ষ্য: ৳ ২,৫০,০০০</span>
+            </div>
+            <button class="donate-now-btn">দান করুন</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?q=80&w=600"
+            alt="Health"
+            class="card-img"
+          />
+          <div class="card-body">
+            <h3 class="card-title">জরুরি ফ্রি মেডিকেল ক্যাম্প</h3>
+            <div class="progress-bar-bg">
+              <div class="progress-fill" style="width: 90%"></div>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.85rem;
+                color: #777;
+              "
+            >
+              <span>৯০% সংগৃহীত</span>
+              <span>লক্ষ্য: ৳ ৫০,০০০</span>
+            </div>
+            <button class="donate-now-btn">দান করুন</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="mobile-navbar">
+      <a href="#" class="nav-link active">
+        <i data-lucide="home"></i>
+        <p>হোম</p>
+      </a>
+      <a href="#" class="nav-link">
+        <i data-lucide="layout-grid"></i>
+        <p>প্রকল্প</p>
+      </a>
+
+      <div class="donate-action-container">
+        <a href="#" class="central-donate-btn">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </a>
+        <p class="donate-label">দান করুন</p>
+      </div>
+
+      <a href="#" class="nav-link">
+        <i data-lucide="history"></i>
+        <p>ইতিহাস</p>
+      </a>
+      <a href="#" class="nav-link">
+        <i data-lucide="user-round"></i>
+        <p>প্রোফাইল</p>
+      </a>
+    </nav>
+
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
